@@ -48,6 +48,7 @@ import com.raytheon.uf.common.style.level.SingleLevel;
  * Jan 04, 2019      7696  bsteffen    Matches with a creating entity will
  *                                     score higher than those without.
  * Apr 22, 2024   2035776  bines       Added function to match regex values
+ * Nov 25, 2026            tiffanym    Extend regex matching to sytle rule parameter names
  * </pre>
  *
  * @author chammack
@@ -184,8 +185,8 @@ public class ParamLevelMatchCriteria extends MatchCriteria {
                         "ParamLevelMatchCriteria does not support matching against multiple levels.");
             }
 
-            boolean paramMatches = imgCriteria.getParameterNames()
-                    .contains(paramName);
+            boolean paramMatches = regexMatches(
+                    imgCriteria.getParameterNames(), paramName);
             boolean entityMatches = true;
             if (!this.creatingEntityNames.isEmpty()
                     && !imgCriteria.creatingEntityNames.isEmpty()) {
